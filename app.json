@@ -1,25 +1,31 @@
+
 {
   "expo": {
-    "name": "AtmosAndroid",
-    "slug": "AtmosAndroid",
+    "name": "Atmos",
+    "slug": "atmos-android",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
-    },
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
     "android": {
+      "package": "com.atmos.weather",
+      "versionCode": 1,
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      },
-      "predictiveBackGestureEnabled": false
+        "backgroundColor": "#14263E",
+        "foregroundImage": "./assets/adaptive-icon.png"
+      }
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
-    }
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Allow Atmos to use your location for local weather forecasts."
+        }
+      ]
+    ]
   }
 }
