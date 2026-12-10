@@ -165,7 +165,7 @@ Make sure you have installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/AtmosAndroid.git
+git clone https://github.com/redux-next/AtmosAndroid.git
 
 cd AtmosAndroid
 ```
