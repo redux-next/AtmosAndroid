@@ -1,7 +1,6 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  ActivityIndicator,
   Animated,
   Pressable,
   ScrollView,
@@ -25,6 +24,7 @@ import {
 } from "lucide-react-native";
 
 import Atmosphere from "./src/components/Atmosphere";
+import LoadingScreen from "./src/components/LoadingScreen";
 import { getWeather, searchLocations } from "./src/lib/weather-api";
 import type {
   WeatherData,
@@ -271,6 +271,17 @@ export default function App() {
 
   const selectedForecast = forecast[selectedDay];
 
+  // Show the dedicated full-screen loader only before the first weather result.
+  // During refreshes, keep the existing dashboard visible.
+  if (loading && !weather) {
+    return (
+      <LoadingScreen
+        message="Reading the sky..."
+        location={lastLocation}
+      />
+    );
+  }
+
   return (
     <View style={styles.root}>
       <Atmosphere theme={theme} />
@@ -390,16 +401,7 @@ export default function App() {
             </Pressable>
           )}
 
-          {/* LOADING */}
-
-          {loading && !weather ? (
-            <View style={styles.loading}>
-              <ActivityIndicator size="large" color="#FFDBA8" />
-              <Text style={styles.loadingText}>
-                Reading the sky...
-              </Text>
-            </View>
-          ) : weather && current ? (
+          {weather && current ? (
             <>
               {/* CURRENT WEATHER */}
 
